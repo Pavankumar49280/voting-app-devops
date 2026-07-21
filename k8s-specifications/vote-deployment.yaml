@@ -15,7 +15,7 @@ spec:
         app: vote
     spec:
       containers:
-      - image: dockersamples/examplevotingapp_vote
+      - image: myrgis3.azurecr.io/voteapp:191
         name: vote
         ports:
         - containerPort: 80
