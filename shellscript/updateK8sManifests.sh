@@ -3,7 +3,7 @@
 set -e
 set -x
 
-REPO_URL="https://dev.azure.com/guntreddipavan49/project1/_git/project1"
+REPO_URL="https://dev.azure.com/guntreddipavan49/project2/_git/project2"
 
 rm -rf /tmp/temp_repo
 
