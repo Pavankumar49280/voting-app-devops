@@ -78,4 +78,5 @@ stages:
         inputs:
           scriptPath: 'shellscript/updateK8sresultmanifest.sh'
           args: 'result $(imageRepository) $(tag)'
-  
+        env:
+          SYSTEM_ACCESSTOKEN: $(System.AccessToken)
