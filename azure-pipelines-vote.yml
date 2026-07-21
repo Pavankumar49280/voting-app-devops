@@ -68,5 +68,17 @@ stages:
           --severity HIGH,CRITICAL \
           --exit-code 0 \
           "$(containerRegistry)/$(imageRepository):$(tag)"
-
-       displayName: 'Trivy Vulnerability Scan'
+        displayName: 'Trivy Vulnerability Scan'
+- stage: 
+  displayName: update
+  jobs:
+    - job: update
+      displayName: update
+      steps:
+      - task: ShellScript@2
+        inputs:
+          scriptPath: 'shellscript/updateK8sManifests.sh'
+          args: 'vote $(imageRepository) $(tag)'
+        env:
+          SYSTEM_ACCESSTOKEN: $(System.AccessToken)
+          
