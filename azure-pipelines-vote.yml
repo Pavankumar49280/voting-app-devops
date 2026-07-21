@@ -68,7 +68,6 @@ stages:
           --severity HIGH,CRITICAL \
           --exit-code 0 \
           "$(containerRegistry)/$(imageRepository):$(tag)"
-        displayName: 'Trivy Vulnerability Scan'
 - stage: 
   displayName: update
   jobs:
