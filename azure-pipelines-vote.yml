@@ -21,7 +21,7 @@ pool:
 
 stages:
 - stage: Build
-  displayName: Build and push stage
+  displayName: Build
   jobs:
   - job: Build
     displayName: Build
@@ -29,21 +29,20 @@ stages:
     - task: Docker@2
       displayName: Build
       inputs:
-        command: buildAndPush
-        repository: $(imageRepository)
-        dockerfile: $(dockerfilePath)
-        containerRegistry: $(dockerRegistryServiceConnection)
-        tags: |
-          $(tag)
+        containerRegistry: '$(dockerRegistryServiceConnection)'
+        repository: '$(imageRepository)'
+        command: 'build'
+        Dockerfile: 'vote/Dockerfile'
+        tags: '$(tag)'
 - stage: 
   displayName: Push
   jobs:
-    - job: Push
-      displayName: Push
-      steps:
-      - task: Docker@2
-        inputs:
-          containerRegistry: '$(dockerRegistryServiceConnection)'
-          repository: '$(imageRepository)'
-          command: 'push'
-          tags: '$(tag)'
+  - job: Push
+    displayName: Push
+    steps:
+    - task: Docker@2
+      inputs:
+        containerRegistry: '$(dockerRegistryServiceConnection)'
+        repository: '$(imageRepository)'
+        command: 'push'
+        tags: '$(tag)'
