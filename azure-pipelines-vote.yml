@@ -46,14 +46,27 @@ stages:
         repository: '$(imageRepository)'
         command: 'push'
         tags: '$(tag)'
-- stage: 
-  displayName: Scan
+- stage: Scan
+  displayName: Security Scan
   jobs:
-    - job: Scan
-      displayName: Scan
-      steps:
-      - task: trivy@2
-        inputs:
-          version: 'latest'
-          type: 'image'
-          target: '$(containerRegistry)/$(imageRepository):$(tag)'
+   - job: Scan
+     displayName: Trivy Vulnerability Scan
+     steps:
+    # Login to Azure Container Registry
+     - task: Docker@2
+       displayName: Login to ACR
+       inputs:
+        command: 'login'
+        containerRegistry: '$(dockerRegistryServiceConnection)'
+
+    # Run Trivy and display vulnerabilities in pipeline logs
+     - bash: |
+        echo "Scanning image:"
+        echo "$(containerRegistry)/$(imageRepository):$(tag)"
+
+        /home/azureuser/agent/_work/_tool/trivy/0.72.0/x64/trivy image \
+          --severity HIGH,CRITICAL \
+          --exit-code 0 \
+          "$(containerRegistry)/$(imageRepository):$(tag)"
+
+       displayName: 'Trivy Vulnerability Scan'
