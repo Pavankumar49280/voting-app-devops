@@ -46,3 +46,14 @@ stages:
         repository: '$(imageRepository)'
         command: 'push'
         tags: '$(tag)'
+- stage: 
+  displayName: Scan
+  jobs:
+    - job: Scan
+      displayName: Scan
+      steps:
+      - task: trivy@2
+        inputs:
+          version: 'latest'
+          type: 'image'
+          target: '$(containerRegistry)/$(imageRepository):$(tag)'
